@@ -1,0 +1,104 @@
+# .gitignore para Unity 6 (URP) + Blender
+# Va en la raíz del proyecto de Unity (la carpeta que contiene Assets/, Packages/ y ProjectSettings/).
+# Base: plantilla oficial de Unity de github/gitignore, con ajustes para Blender y este proyecto.
+
+# ------------------------------------------------------------
+# Carpetas que Unity regenera sola (nunca se suben)
+# ------------------------------------------------------------
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+
+# Builds ejecutables (se entregan por separado, no en Git)
+/[Bb]uild/
+/[Bb]uilds/
+
+# Capturas de memoria y grabaciones del editor (pesan mucho)
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# ------------------------------------------------------------
+# Archivos generados por los editores de código
+# ------------------------------------------------------------
+# Unity regenera estos archivos al abrir el proyecto
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.unityproj
+*.booproj
+*.pidb
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.tmp
+ExportedObj/
+.consulo/
+
+# Visual Studio, Rider y VS Code
+.vs/
+.idea/
+.vscode/
+/[Aa]ssets/Plugins/Editor/JetBrains*
+
+# Gradle (solo aparece si se hace un build para Android)
+.gradle/
+
+# ------------------------------------------------------------
+# Generados por Unity
+# ------------------------------------------------------------
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+sysinfo.txt
+crashlytics-build.properties
+
+# Paquetes exportados y builds de móvil
+*.apk
+*.aab
+*.unitypackage
+*.unitypackage.meta
+*.app
+
+# Escenas autogeneradas por los tests de Unity
+/[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+
+# ------------------------------------------------------------
+# Blender
+# ------------------------------------------------------------
+# Copias de seguridad automáticas (File > Save Versions)
+*.blend1
+*.blend2
+*.blend3
+# Autoguardado y archivo de salida
+*.blend@
+quit.blend
+*.crash.txt
+__pycache__/
+
+# ------------------------------------------------------------
+# Sistema operativo
+# ------------------------------------------------------------
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ------------------------------------------------------------
+# Opcional: descomenta si el modelo de alta resolución pesa demasiado
+# (se guardaría en Google Drive en lugar de Git)
+# ------------------------------------------------------------
+# /SourceArt/HighPoly/
+
+# ------------------------------------------------------------
+# IMPORTANTE: NO ignorar estos (Unity los necesita en el repositorio)
+#   *.meta                       (sin ellos se rompen las referencias)
+#   Assets/, Packages/manifest.json, Packages/packages-lock.json
+#   ProjectSettings/
+# ------------------------------------------------------------

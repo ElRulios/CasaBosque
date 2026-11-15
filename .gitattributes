@@ -1,0 +1,71 @@
+# .gitattributes para Unity 6 (URP) + Blender con Git LFS
+# Va en la raíz del proyecto de Unity, junto al .gitignore.
+# IMPORTANTE: haz commit de este archivo ANTES de agregar modelos, texturas o audio;
+# si no, esos archivos se guardan como binarios normales y no pasan a LFS.
+
+# ------------------------------------------------------------
+# Texto: normaliza los saltos de línea (Windows <-> macOS/Linux)
+# ------------------------------------------------------------
+* text=auto
+
+*.cs diff=csharp text
+*.cginc text
+*.hlsl text
+*.shader text
+*.compute text
+*.json text
+*.md text
+*.inputactions text eol=lf
+*.shadergraph text eol=lf
+*.shadersubgraph text eol=lf
+
+# ------------------------------------------------------------
+# Archivos YAML de Unity: siempre LF y con fusión inteligente
+# (requiere configurar UnityYAMLMerge; si no está configurado, Git usa la fusión normal)
+# ------------------------------------------------------------
+*.unity merge=unityyamlmerge eol=lf
+*.prefab merge=unityyamlmerge eol=lf
+*.mat merge=unityyamlmerge eol=lf
+*.anim merge=unityyamlmerge eol=lf
+*.controller merge=unityyamlmerge eol=lf
+*.asset merge=unityyamlmerge eol=lf
+*.meta merge=unityyamlmerge eol=lf
+*.physicMaterial merge=unityyamlmerge eol=lf
+*.physicsMaterial2D merge=unityyamlmerge eol=lf
+
+# ------------------------------------------------------------
+# Git LFS: archivos pesados y binarios
+# ------------------------------------------------------------
+
+# Blender: "lockable" permite git lfs lock/unlock para que una sola persona edite el .blend.
+# Ojo: con "lockable", Git deja el .blend de solo lectura hasta que lo bloqueas (git lfs lock <archivo>).
+# Si trabajas solo y no quieres bloquear, borra la palabra "lockable" de la línea.
+*.blend filter=lfs diff=lfs merge=lfs -text lockable
+
+# Modelos 3D
+*.fbx filter=lfs diff=lfs merge=lfs -text
+*.obj filter=lfs diff=lfs merge=lfs -text
+*.glb filter=lfs diff=lfs merge=lfs -text
+*.gltf filter=lfs diff=lfs merge=lfs -text
+
+# Texturas e imágenes
+*.png filter=lfs diff=lfs merge=lfs -text
+*.jpg filter=lfs diff=lfs merge=lfs -text
+*.jpeg filter=lfs diff=lfs merge=lfs -text
+*.tga filter=lfs diff=lfs merge=lfs -text
+*.tif filter=lfs diff=lfs merge=lfs -text
+*.tiff filter=lfs diff=lfs merge=lfs -text
+*.exr filter=lfs diff=lfs merge=lfs -text
+*.hdr filter=lfs diff=lfs merge=lfs -text
+*.psd filter=lfs diff=lfs merge=lfs -text
+*.kra filter=lfs diff=lfs merge=lfs -text
+*.xcf filter=lfs diff=lfs merge=lfs -text
+
+# Audio
+*.wav filter=lfs diff=lfs merge=lfs -text
+*.mp3 filter=lfs diff=lfs merge=lfs -text
+*.ogg filter=lfs diff=lfs merge=lfs -text
+
+# Video (grabaciones de respaldo de la presentación)
+*.mp4 filter=lfs diff=lfs merge=lfs -text
+*.mov filter=lfs diff=lfs merge=lfs -text
