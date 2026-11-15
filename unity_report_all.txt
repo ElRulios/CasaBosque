@@ -1,0 +1,31 @@
+OK all
+prefabs creados: 32
+muros colocados: 75 (ventanas: 8)
+pilares: 10 | puertas: 4 | losas de suelo: 50 | losas de techo: 50
+muebles y trigger: 16
+bounds de toda la casa: min=(-0.25, -0.80, -4.20) max=(20.25, 9.25, 40.25)
+Puerta_Principal pos=(10.00, 0.00, 0.25) yaw=180 bisagra=(9.32, 0.00, 0.25)
+Puerta_Sala pos=(10.00, 0.00, 14.75) yaw=180 bisagra=(9.32, 0.00, 14.75)
+Puerta_Dormitorio pos=(10.00, 0.00, 24.75) yaw=180 bisagra=(9.32, 0.00, 24.75)
+Puerta_Cocina_Bano pos=(12.25, 0.00, 20.00) yaw=90 bisagra=(12.25, 0.00, 19.32)
+tejado PF_Roof_Slope bounds min=(-0.14, 3.21, 0.00) max=(10.04, 9.25, 40.00)
+tejado PF_Roof_Slope bounds min=(9.96, 3.21, 0.00) max=(20.14, 9.25, 40.00)
+tejado PF_Gable bounds min=(0.00, 3.20, 0.00) max=(20.00, 9.00, 0.50)
+tejado PF_Gable bounds min=(0.00, 3.20, 39.50) max=(20.00, 9.00, 40.00)
+tejado PF_Chimney bounds min=(2.40, 4.70, 27.40) max=(3.60, 7.70, 28.60)
+mueble PF_Bed_King bounds min=(8.75, 0.00, 35.50) max=(11.25, 1.20, 39.50)
+mueble PF_Nightstand bounds min=(6.50, 0.00, 37.00) max=(7.50, 0.60, 38.00)
+mueble PF_Nightstand bounds min=(12.50, 0.00, 37.00) max=(13.50, 0.60, 38.00)
+mueble PF_Wardrobe bounds min=(17.00, 0.00, 31.00) max=(19.00, 2.40, 35.00)
+mueble PF_Desk bounds min=(1.25, 0.00, 30.45) max=(3.25, 0.85, 34.45)
+mueble PF_Stove bounds min=(1.00, 0.00, 22.50) max=(3.50, 0.90, 24.00)
+mueble PF_KitchenCounter bounds min=(5.25, 0.00, 17.88) max=(6.25, 0.90, 21.88)
+mueble PF_Washer bounds min=(1.00, 0.00, 15.88) max=(2.50, 1.00, 17.88)
+mueble PF_Shower bounds min=(13.40, 0.00, 15.88) max=(18.90, 2.20, 18.38)
+mueble PF_Toilet bounds min=(17.25, 0.00, 22.50) max=(18.25, 0.80, 24.00)
+mueble PF_Sink bounds min=(13.50, 0.00, 23.00) max=(15.00, 0.85, 24.00)
+mueble PF_Sofa bounds min=(6.00, 0.00, 5.50) max=(8.00, 1.00, 10.50)
+mueble PF_Armchair bounds min=(3.00, 0.00, 10.00) max=(5.00, 0.90, 11.50)
+mueble PF_TVStand bounds min=(1.00, 0.00, 6.00) max=(2.00, 1.60, 10.00)
+mueble PF_DiningTable bounds min=(13.75, 0.00, 5.25) max=(17.25, 0.80, 9.00)
+escena guardada: Assets/Scenes/SC_Casa_Level01.unity
