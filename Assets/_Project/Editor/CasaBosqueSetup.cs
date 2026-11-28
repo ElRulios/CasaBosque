@@ -216,18 +216,27 @@ public static class CasaBosqueSetup
         UnityEngine.Object.DestroyImmediate(root);
     }
 
+    // Correccion de ejes: los prefabs siempre usan el mapeo Blender (x,y,z) -> Unity (-x, z, -y).
+    // Segun la importacion, Unity puede entregar el modelo girado 180 grados en Y; se detecta con
+    // SM_Wall_2x3_Window, que en Blender esta en x = +3.
+    static Quaternion axisFix = Quaternion.identity;
+
     static void Prefabs()
     {
         EnsureFolder("Assets/_Project", "Prefabs");
         GameObject model = AssetDatabase.LoadAssetAtPath<GameObject>(ModelPath);
         if (model == null) throw new Exception("No se encontro el modelo " + ModelPath);
+        Transform probe = FindIn(model.transform, "SM_Wall_2x3_Window");
+        axisFix = (probe != null && probe.localPosition.x > 0f) ? Quaternion.Euler(0f, 180f, 0f) : Quaternion.identity;
+        log.AppendLine("correccion de ejes aplicada: " + (axisFix == Quaternion.identity ? "ninguna" : "180 en Y"));
 
         // nombre del mesh -> necesita collider
         Dictionary<string, bool> simple = new Dictionary<string, bool>();
-        string[] withCol = { "Wall_2x3", "Wall_2x3_Window", "Pillar_1x3", "Floor_4x4", "Ceiling_4x4", "Porch", "Step", "Railing",
+        string[] withCol = { "Wall_2x3", "Wall_2x3_Window", "Wall_1x3", "Wall_0.5x3", "Pillar_1x3", "Floor_4x4", "Foundation_4x4",
+            "Ceiling_4x4", "Porch", "Step", "Railing", "Railing_1.5",
             "Bed_King", "Nightstand", "Wardrobe", "Desk", "Stove", "KitchenCounter", "Washer", "Shower", "Toilet", "Sink",
             "Sofa", "Armchair", "TVStand", "DiningTable", "Lamppost" };
-        string[] noCol = { "Roof_Slope", "Gable", "Chimney", "Window", "PathStone", "Lantern", "Switch" };
+        string[] noCol = { "Roof_Slope", "Gable", "Chimney", "Window", "PathStone", "Lantern", "Switch", "Cornice_20", "Cornice_40" };
         foreach (string s in withCol) simple["SM_" + s] = true;
         foreach (string s in noCol) simple["SM_" + s] = false;
 
@@ -238,8 +247,20 @@ public static class CasaBosqueSetup
             if (src == null) { log.AppendLine("FALTA en el modelo: " + kv.Key); continue; }
             string pf = "PF_" + kv.Key.Substring(3);
             GameObject root = new GameObject(pf);
-            MeshHolder(root.transform, "Mesh", src, src.localRotation, kv.Value);
+            MeshHolder(root.transform, "Mesh", src, axisFix * src.localRotation, kv.Value);
             SavePrefab(root, pf);
+            count++;
+        }
+
+        // Arco (Geometry Nodes): MeshCollider para poder pasar por debajo
+        Transform archS = FindIn(model.transform, "SM_Arch");
+        if (archS == null) log.AppendLine("FALTA en el modelo: SM_Arch");
+        else
+        {
+            GameObject arch = new GameObject("PF_Arch");
+            GameObject am = MeshHolder(arch.transform, "Mesh", archS, axisFix * archS.localRotation, false);
+            am.AddComponent<MeshCollider>().sharedMesh = am.GetComponent<MeshFilter>().sharedMesh;
+            SavePrefab(arch, "PF_Arch");
             count++;
         }
 
@@ -248,7 +269,7 @@ public static class CasaBosqueSetup
         Transform leafS = FindIn(model.transform, "SM_DoorLeaf");
         Transform handleS = FindIn(model.transform, "SM_DoorHandle");
         GameObject door = new GameObject("PF_Door_Main");
-        MeshHolder(door.transform, "Frame", frameS, frameS.localRotation, false);
+        MeshHolder(door.transform, "Frame", frameS, axisFix * frameS.localRotation, false);
         GameObject cols = new GameObject("FrameColliders");
         cols.transform.SetParent(door.transform, false);
         AddBox(cols, new Vector3(-0.725f, 1.25f, 0f), new Vector3(0.05f, 2.5f, 0.5f), false);
@@ -256,8 +277,8 @@ public static class CasaBosqueSetup
         AddBox(cols, new Vector3(0f, 2.475f, 0f), new Vector3(1.5f, 0.05f, 0.5f), false);
         GameObject pivot = new GameObject("DoorPivot");
         pivot.transform.SetParent(door.transform, false);
-        pivot.transform.localPosition = frameS.localRotation * leafS.localPosition;
-        GameObject leaf = MeshHolder(pivot.transform, "Leaf", leafS, frameS.localRotation * leafS.localRotation, true);
+        pivot.transform.localPosition = axisFix * (frameS.localRotation * leafS.localPosition);
+        GameObject leaf = MeshHolder(pivot.transform, "Leaf", leafS, axisFix * frameS.localRotation * leafS.localRotation, true);
         GameObject handle = MeshHolder(leaf.transform, "Handle", handleS, handleS.localRotation, false);
         handle.transform.localPosition = handleS.localPosition;
         GameObject trig = new GameObject("TriggerZone");
@@ -302,20 +323,33 @@ public static class CasaBosqueSetup
 
     static int wallCount;
     static int windowCount;
+    static int fillerCount;
 
+    // Tramos a escala 1:1: muros de 2 m y, al final del tramo, relleno de 1 m y/o 0,5 m.
+    // Todos los tramos del plano son multiplos de 0,5 m.
     static void WallRun(Transform walls, Transform windows, bool alongX, float fixedCoord, float a, float b, int[] windowIdx)
     {
         float len = b - a;
-        int n = Mathf.Max(1, Mathf.FloorToInt(len / 2f + 0.5f));
-        float lm = len / n;
-        for (int i = 0; i < n; i++)
+        int n2 = Mathf.FloorToInt(len / 2f + 0.001f);
+        float rest = len - 2f * n2;
+        List<float> pieces = new List<float>();
+        for (int i = 0; i < n2; i++) pieces.Add(2f);
+        if (rest > 0.99f) { pieces.Add(1f); rest -= 1f; }
+        if (rest > 0.49f) { pieces.Add(0.5f); rest -= 0.5f; }
+        if (rest > 0.01f) log.AppendLine("AVISO tramo no modular: " + len + " m (sobran " + rest + " m)");
+        float cur = a;
+        for (int i = 0; i < pieces.Count; i++)
         {
-            float c = a + lm * (i + 0.5f);
-            bool win = windowIdx != null && Array.IndexOf(windowIdx, i) >= 0;
+            float w = pieces[i];
+            float c = cur + w / 2f;
+            cur += w;
+            bool win = w > 1.5f && windowIdx != null && Array.IndexOf(windowIdx, i) >= 0;
             Vector3 pos = alongX ? new Vector3(c, 0f, fixedCoord) : new Vector3(fixedCoord, 0f, c);
             float yaw = alongX ? 0f : 90f;
-            Inst(win ? "Wall_2x3_Window" : "Wall_2x3", walls, pos, yaw, new Vector3(lm / 2f, 1f, 1f));
+            string pf = win ? "Wall_2x3_Window" : (w > 1.5f ? "Wall_2x3" : (w > 0.75f ? "Wall_1x3" : "Wall_0.5x3"));
+            Inst(pf, walls, pos, yaw, Vector3.one);
             wallCount++;
+            if (w < 1.5f) fillerCount++;
             if (win)
             {
                 Inst("Window", windows, pos + Vector3.up * 0.9f, yaw, Vector3.one);
@@ -365,7 +399,7 @@ public static class CasaBosqueSetup
 
     static void Assemble()
     {
-        wallCount = 0; windowCount = 0;
+        wallCount = 0; windowCount = 0; fillerCount = 0;
         UnityEngine.SceneManagement.Scene scene = UnityEditor.SceneManagement.EditorSceneManager.NewScene(
             UnityEditor.SceneManagement.NewSceneSetup.DefaultGameObjects, UnityEditor.SceneManagement.NewSceneMode.Single);
 
@@ -414,10 +448,14 @@ public static class CasaBosqueSetup
         Door(doors, new Vector3(10f, 0f, 24.75f), true, true, "Puerta_Dormitorio");
         Door(doors, new Vector3(12.25f, 0f, 20f), false, true, "Puerta_Cocina_Bano");
 
-        // Suelo: 5 x 10 losas de 4x4, engrosadas a 0.8 m (cimiento) con la cara superior en y=0
+        // Suelo: 5 x 10 losas de 4x4x0,2 (cara superior en y=0) y cimiento de piedra 4x4x0,6 en el perimetro
         for (int i = 0; i < 5; i++)
             for (int j = 0; j < 10; j++)
-                Inst("Floor_4x4", floors, new Vector3(2f + 4f * i, -0.8f, 2f + 4f * j), 0f, new Vector3(1f, 4f, 1f));
+            {
+                Inst("Floor_4x4", floors, new Vector3(2f + 4f * i, -0.2f, 2f + 4f * j), 0f, Vector3.one);
+                if (i == 0 || i == 4 || j == 0 || j == 9)
+                    Inst("Foundation_4x4", floors, new Vector3(2f + 4f * i, -0.8f, 2f + 4f * j), 0f, Vector3.one);
+            }
         // Techo: 50 losas sobre los muros
         for (int i = 0; i < 5; i++)
             for (int j = 0; j < 10; j++)
@@ -429,17 +467,24 @@ public static class CasaBosqueSetup
         Inst("Gable", roof, new Vector3(10f, 3.2f, 0.25f), 0f, Vector3.one);
         Inst("Gable", roof, new Vector3(10f, 3.2f, 39.75f), 0f, Vector3.one);
         Inst("Chimney", roof, new Vector3(3f, 4.7f, 28f), 0f, Vector3.one);
+        // Cornisas (Geometry Nodes) en la cara exterior de los muros, bajo el alero (y 2,75 a 3,2)
+        Inst("Cornice_20", roof, new Vector3(10f, 2.75f, 0f), 180f, Vector3.one);
+        Inst("Cornice_20", roof, new Vector3(10f, 2.75f, 40f), 0f, Vector3.one);
+        Inst("Cornice_40", roof, new Vector3(20f, 2.75f, 20f), 90f, Vector3.one);
+        Inst("Cornice_40", roof, new Vector3(0f, 2.75f, 20f), 270f, Vector3.one);
 
         // Porche, escalones y barandillas (entrada sur, Z < 0)
-        Inst("Porch", porch, new Vector3(10f, -0.8f, -1.5f), 0f, new Vector3(1f, 2f, 1f));
-        for (int i = 0; i < 3; i++)
-            Inst("Step", porch, new Vector3(10f, -0.8f, -3.2f - 0.4f * i), 0f, new Vector3(1f, 3f - i, 1f));
-        Inst("Railing", porch, new Vector3(7.75f, 0f, -2.95f), 0f, new Vector3(0.75f, 1f, 1f));
-        Inst("Railing", porch, new Vector3(12.25f, 0f, -2.95f), 0f, new Vector3(0.75f, 1f, 1f));
-        Inst("Railing", porch, new Vector3(7.05f, 0f, -0.75f), 90f, new Vector3(0.75f, 1f, 1f));
-        Inst("Railing", porch, new Vector3(7.05f, 0f, -2.25f), 90f, new Vector3(0.75f, 1f, 1f));
-        Inst("Railing", porch, new Vector3(12.95f, 0f, -0.75f), 90f, new Vector3(0.75f, 1f, 1f));
-        Inst("Railing", porch, new Vector3(12.95f, 0f, -2.25f), 90f, new Vector3(0.75f, 1f, 1f));
+        Inst("Porch", porch, new Vector3(10f, -0.8f, -1.5f), 0f, Vector3.one);                 // porche de 0,8 m
+        for (int i = 0; i < 3; i++)                                                              // escalones apilados (0,2 m c/u)
+            for (int k = 0; k < 3 - i; k++)
+                Inst("Step", porch, new Vector3(10f, -0.8f + 0.2f * k, -3.2f - 0.4f * i), 0f, Vector3.one);
+        Inst("Railing_1.5", porch, new Vector3(7.75f, 0f, -2.95f), 0f, Vector3.one);
+        Inst("Railing_1.5", porch, new Vector3(12.25f, 0f, -2.95f), 0f, Vector3.one);
+        Inst("Railing_1.5", porch, new Vector3(7.05f, 0f, -0.75f), 90f, Vector3.one);
+        Inst("Railing_1.5", porch, new Vector3(7.05f, 0f, -2.25f), 90f, Vector3.one);
+        Inst("Railing_1.5", porch, new Vector3(12.95f, 0f, -0.75f), 90f, Vector3.one);
+        Inst("Railing_1.5", porch, new Vector3(12.95f, 0f, -2.25f), 90f, Vector3.one);
+        Inst("Arch", porch, new Vector3(10f, 0f, -2.85f), 0f, Vector3.one);                    // arco de entrada sobre los escalones
 
         // Muebles segun el plano (px del drawio). Frente en Blender, direccion de frente deseada en el mundo.
         Vector2 none = Vector2.zero;
@@ -503,7 +548,14 @@ public static class CasaBosqueSetup
             if (r.gameObject.name == "Terreno_Temporal") continue;
             if (first) { all = r.bounds; first = false; } else all.Encapsulate(r.bounds);
         }
-        log.AppendLine("muros colocados: " + wallCount + " (ventanas: " + windowCount + ")");
+        log.AppendLine("muros colocados: " + wallCount + " (ventanas: " + windowCount + ", rellenos 1 m / 0,5 m: " + fillerCount + ")");
+        int scaled = 0;
+        foreach (Transform t in casa.GetComponentsInChildren<Transform>(true))
+        {
+            if (t.name == "Terreno_Temporal" || !PrefabUtility.IsAnyPrefabInstanceRoot(t.gameObject)) continue;
+            if ((t.localScale - Vector3.one).sqrMagnitude > 1e-6f) { scaled++; log.AppendLine("ESCALADO: " + t.name + " " + t.localScale.ToString("F3")); }
+        }
+        log.AppendLine("instancias de prefab con escala distinta de 1: " + scaled);
         log.AppendLine("pilares: " + pillars.childCount + " | puertas: " + doors.childCount + " | losas de suelo: " + floors.childCount + " | losas de techo: " + ceilings.childCount);
         log.AppendLine("muebles y trigger: " + props.childCount);
         log.AppendLine("bounds de toda la casa: min=" + all.min.ToString("F2") + " max=" + all.max.ToString("F2"));
@@ -516,6 +568,12 @@ public static class CasaBosqueSetup
         {
             Renderer r = t.GetComponentInChildren<Renderer>();
             if (r != null) log.AppendLine("tejado " + t.name + " bounds min=" + r.bounds.min.ToString("F2") + " max=" + r.bounds.max.ToString("F2"));
+        }
+        foreach (Transform t in porch)
+        {
+            if (t.name != "PF_Arch" && !t.name.StartsWith("PF_Arch")) continue;
+            Renderer r = t.GetComponentInChildren<Renderer>();
+            if (r != null) log.AppendLine("arco bounds min=" + r.bounds.min.ToString("F2") + " max=" + r.bounds.max.ToString("F2"));
         }
         foreach (Transform t in props)
         {

@@ -1,0 +1,21 @@
+# This is an Asset Catalog Definition file for Blender.
+#
+# Empty lines and lines starting with `#` will be ignored.
+# The first non-ignored line should be the version indicator.
+# Other lines are of the format "UUID:catalog/path/for/assets:simple catalog name"
+
+VERSION 1
+
+5dde8efd-f680-4368-a9db-f9e253f90fb0:Kit:Kit
+65e10a72-7da9-4f88-b8a2-311ae62cc011:Kit/Muros:Kit-Muros
+530364df-a325-40d4-81c5-5e5209725bf0:Kit/Suelo y techo:Kit-Suelo y techo
+75b7c154-dfee-4520-b0aa-aa5121b72a44:Kit/Tejado:Kit-Tejado
+c99e4c85-393d-4d27-84bc-e096b6c194ab:Kit/Porche:Kit-Porche
+7e398ac2-4a4f-4cdf-948e-b88ceac09c51:Props:Props
+ecd990c0-baef-41dc-bc6a-b850f6f22f09:Props/Dormitorio:Props-Dormitorio
+e684b38d-fe98-428b-92b1-ee0082eafdad:Props/Cocina:Props-Cocina
+e44e1327-a0f5-4098-8e73-14b9f39c465e:Props/Bano:Props-Bano
+749fc4bf-c792-416f-af40-d6ba9f5a9e43:Props/Sala:Props-Sala
+45047a71-b643-47c1-89b2-d8831cff269d:Props/Exterior:Props-Exterior
+7d2e873b-daa4-43d7-8bf6-40405704706b:Interactivos:Interactivos
+6a833233-37bc-4428-b88c-489bba0cc03c:Procedural:Procedural

@@ -1,18 +1,25 @@
 OK all
-prefabs creados: 32
-muros colocados: 75 (ventanas: 8)
-pilares: 10 | puertas: 4 | losas de suelo: 50 | losas de techo: 50
+correccion de ejes aplicada: 180 en Y
+prefabs creados: 39
+muros colocados: 85 (ventanas: 8, rellenos 1 m / 0,5 m: 17)
+instancias de prefab con escala distinta de 1: 0
+pilares: 10 | puertas: 4 | losas de suelo: 76 | losas de techo: 50
 muebles y trigger: 16
 bounds de toda la casa: min=(-0.25, -0.80, -4.20) max=(20.25, 9.25, 40.25)
-Puerta_Principal pos=(10.00, 0.00, 0.25) yaw=180 bisagra=(9.32, 0.00, 0.25)
-Puerta_Sala pos=(10.00, 0.00, 14.75) yaw=180 bisagra=(9.32, 0.00, 14.75)
-Puerta_Dormitorio pos=(10.00, 0.00, 24.75) yaw=180 bisagra=(9.32, 0.00, 24.75)
-Puerta_Cocina_Bano pos=(12.25, 0.00, 20.00) yaw=90 bisagra=(12.25, 0.00, 19.32)
+Puerta_Principal pos=(10.00, 0.00, 0.25) yaw=180 bisagra=(9.32, 0.00, 0.20)
+Puerta_Sala pos=(10.00, 0.00, 14.75) yaw=180 bisagra=(9.32, 0.00, 14.70)
+Puerta_Dormitorio pos=(10.00, 0.00, 24.75) yaw=180 bisagra=(9.32, 0.00, 24.70)
+Puerta_Cocina_Bano pos=(12.25, 0.00, 20.00) yaw=90 bisagra=(12.30, 0.00, 19.32)
 tejado PF_Roof_Slope bounds min=(-0.14, 3.21, 0.00) max=(10.04, 9.25, 40.00)
 tejado PF_Roof_Slope bounds min=(9.96, 3.21, 0.00) max=(20.14, 9.25, 40.00)
 tejado PF_Gable bounds min=(0.00, 3.20, 0.00) max=(20.00, 9.00, 0.50)
 tejado PF_Gable bounds min=(0.00, 3.20, 39.50) max=(20.00, 9.00, 40.00)
 tejado PF_Chimney bounds min=(2.40, 4.70, 27.40) max=(3.60, 7.70, 28.60)
+tejado PF_Cornice_20 bounds min=(0.00, 2.75, -0.20) max=(20.00, 3.20, 0.00)
+tejado PF_Cornice_20 bounds min=(0.00, 2.75, 40.00) max=(20.00, 3.20, 40.20)
+tejado PF_Cornice_40 bounds min=(20.00, 2.75, 0.00) max=(20.20, 3.20, 40.00)
+tejado PF_Cornice_40 bounds min=(-0.20, 2.75, 0.00) max=(0.00, 3.20, 40.00)
+arco bounds min=(8.50, 0.00, -3.00) max=(11.50, 2.79, -2.70)
 mueble PF_Bed_King bounds min=(8.75, 0.00, 35.50) max=(11.25, 1.20, 39.50)
 mueble PF_Nightstand bounds min=(6.50, 0.00, 37.00) max=(7.50, 0.60, 38.00)
 mueble PF_Nightstand bounds min=(12.50, 0.00, 37.00) max=(13.50, 0.60, 38.00)
