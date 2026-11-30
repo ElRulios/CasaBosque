@@ -1,0 +1,30 @@
+OK fase4
+PF_Door_Main: trigger (2.20, 2.50, 4.00) en la raiz, DoorInteraction, Rigidbody cinematico en DoorPivot
+PF_Goal_Trigger: GoalTrigger
+PF_Player: CharacterController h=1.8 r=0.32, camara a 1.65 m con post-procesado
+VP_CasaBosque: Bloom, Tonemapping ACES, Color Adjustments, White Balance, Vignette
+M_Grass: SG_PBR_Detail + T_Grass (pixel art 64x64, Point)
+PF_Tree_Pine: 66 tris, materiales M_Pine,M_WoodDark
+PF_Tree_Round: 84 tris, materiales M_Leaves,M_WoodDark
+habitacion Sala: 2 luces, interruptor en (11.25, 1.15, 0.53)
+habitacion Cocina: 1 luces, interruptor en (11.25, 1.15, 15.03)
+habitacion Bano: 1 luces, interruptor en (12.53, 1.15, 21.30)
+habitacion Dormitorio: 2 luces, interruptor en (11.25, 1.15, 25.03)
+exterior: 2 faroles + 4 farolas con TorchFlicker
+terreno: 200 x 200 m, 25921 vertices, zona plana alrededor de la casa
+bosque: 260 arboles (pino y frondoso) dispersos sobre el terreno
+camino: 15 piedras
+jugador en (10.00, -0.75, -14.50)
+puertas con DoorInteraction: 4
+reflection probe horneado: Assets/_Project/Art/Textures/Probes/RP_Sala.exr
+reflection probe horneado: Assets/_Project/Art/Textures/Probes/RP_Dormitorio.exr
+reflection probe horneado: Assets/_Project/Art/Textures/Probes/RP_Cocina.exr
+reflection probe horneado: Assets/_Project/Art/Textures/Probes/RP_Bano.exr
+escena guardada: Assets/Scenes/SC_Casa_Level01.unity
+Build Settings: Assets/Scenes/SC_Casa_Level01.unity
+captura: Docs/Evidencias_Fase4/01_llegada_desde_el_camino.png
+captura: Docs/Evidencias_Fase4/02_porche_faroles.png
+captura: Docs/Evidencias_Fase4/03_puerta_principal_abierta.png
+captura: Docs/Evidencias_Fase4/04_sala_luces_interiores.png
+captura: Docs/Evidencias_Fase4/05_dormitorio.png
+captura: Docs/Evidencias_Fase4/06_vista_general.png
