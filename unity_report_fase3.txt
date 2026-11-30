@@ -1,0 +1,35 @@
+OK fase3
+textura T_Door_AO: Default sRGB=False wrap=Clamp
+textura T_Door_BaseColor: Default sRGB=True wrap=Clamp
+textura T_Door_N: NormalMap sRGB=False wrap=Clamp
+textura T_RoofTile_AO: Default sRGB=False wrap=Repeat
+textura T_RoofTile_N: NormalMap sRGB=False wrap=Repeat
+textura T_Stone_AO: Default sRGB=False wrap=Repeat
+textura T_Stone_N: NormalMap sRGB=False wrap=Repeat
+textura T_WoodDark_AO: Default sRGB=False wrap=Repeat
+textura T_WoodDark_N: NormalMap sRGB=False wrap=Repeat
+textura T_WoodFloor_AO: Default sRGB=False wrap=Repeat
+textura T_WoodFloor_N: NormalMap sRGB=False wrap=Repeat
+textura T_WoodWall_AO: Default sRGB=False wrap=Repeat
+textura T_WoodWall_N: NormalMap sRGB=False wrap=Repeat
+mapas horneados configurados: 13
+shader: CasaBosque/SG_PBR_Detail | errores de compilacion: False
+M_WoodWall: shader=CasaBosque/SG_PBR_Detail normal=T_WoodWall_N ao=T_WoodWall_AO smooth=0.25 metal=0 alpha=1 queue=2000 keywords=[_NORMALMAP,_OCCLUSIONMAP]
+M_WoodFloor: shader=CasaBosque/SG_PBR_Detail normal=T_WoodFloor_N ao=T_WoodFloor_AO smooth=0.35 metal=0 alpha=1 queue=2000 keywords=[_NORMALMAP,_OCCLUSIONMAP]
+M_WoodDark: shader=CasaBosque/SG_PBR_Detail normal=T_WoodDark_N ao=T_WoodDark_AO smooth=0.3 metal=0 alpha=1 queue=2000 keywords=[_NORMALMAP,_OCCLUSIONMAP]
+M_Stone: shader=CasaBosque/SG_PBR_Detail normal=T_Stone_N ao=T_Stone_AO smooth=0.15 metal=0 alpha=1 queue=2000 keywords=[_NORMALMAP,_OCCLUSIONMAP]
+M_RoofTile: shader=CasaBosque/SG_PBR_Detail normal=T_RoofTile_N ao=T_RoofTile_AO smooth=0.2 metal=0 alpha=1 queue=2000 keywords=[_NORMALMAP,_OCCLUSIONMAP]
+M_Fabric: shader=CasaBosque/SG_PBR_Detail normal=- ao=- smooth=0.05 metal=0 alpha=1 queue=2000 keywords=[]
+M_Ceramic: shader=CasaBosque/SG_PBR_Detail normal=- ao=- smooth=0.75 metal=0 alpha=1 queue=2000 keywords=[]
+M_Metal: shader=CasaBosque/SG_PBR_Detail normal=- ao=- smooth=0.6 metal=0.9 alpha=1 queue=2000 keywords=[]
+M_Glass: shader=CasaBosque/SG_PBR_Detail normal=- ao=- smooth=0.92 metal=0 alpha=0.35 queue=3000 keywords=[_ALPHAPREMULTIPLY_ON,_SURFACE_TYPE_TRANSPARENT]
+M_Lamp: shader=CasaBosque/SG_PBR_Detail normal=- ao=- smooth=0.4 metal=0 alpha=1 queue=2000 keywords=[_EMISSION]
+M_Door: shader=CasaBosque/SG_PBR_Detail normal=T_Door_N ao=T_Door_AO smooth=0.3 metal=0 alpha=1 queue=2000 keywords=[_NORMALMAP,_OCCLUSIONMAP]
+modelo reimportado, remap de materiales: True
+SM_DoorFrame uv0 min=(0.005, 0.005) max=(0.990, 0.996) material=M_Door
+SM_DoorLeaf uv0 min=(0.005, 0.005) max=(0.884, 0.888) material=M_Door
+PF_Door_Main: M_Door asignado a 2 renderers (Leaf, Frame)
+captura: Docs/Evidencias_Fase3/03_unity_puerta_principal.png
+captura: Docs/Evidencias_Fase3/06_unity_puerta_sala_cerca.png
+captura: Docs/Evidencias_Fase3/04_unity_muro_y_piedra_rasante.png
+captura: Docs/Evidencias_Fase3/05_unity_interior_sala.png

@@ -12,6 +12,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: M_Door
+    second: {fileID: 2100000, guid: 52ca39cc6ea8f44cb9e0c48b60da7b8c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: M_Fabric
     second: {fileID: 2100000, guid: 60320113642710d47a06cddc1fd318f4, type: 2}
   - first:
