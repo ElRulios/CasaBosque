@@ -66,5 +66,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2c479b16d9f44883a8569931c08a105, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GoalTrigger
-  message: Has llegado al dormitorio. Recorrido completado.
+  message: Has encontrado todas las notas y llegado al dormitorio. Recorrido completado.
   showSeconds: 5
+  completeClip: {fileID: 8300000, guid: e8b8ddb8f00ba46ffa000981e6e50ad2, type: 3}

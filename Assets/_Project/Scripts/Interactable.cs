@@ -9,6 +9,10 @@ public abstract class Interactable : MonoBehaviour
 {
     static readonly List<Interactable> inRange = new List<Interactable>();
 
+    // Con "Enter Play Mode" sin recarga de dominio la lista estatica sobrevive: se limpia al iniciar.
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStatics() { inRange.Clear(); }
+
     // Texto que se muestra en pantalla, p. ej. "Presiona E para abrir la puerta".
     public abstract string Prompt { get; }
 
@@ -39,7 +43,12 @@ public abstract class Interactable : MonoBehaviour
     public static Interactable Best(Transform view, CharacterController body)
     {
         candidates.Clear();
-        candidates.AddRange(inRange);
+        Bounds me = body != null ? body.bounds : new Bounds(view.position, Vector3.one);
+        foreach (Interactable i in inRange)   // descarta entradas viejas (p. ej. tras un teletransporte sin OnTriggerExit)
+        {
+            Collider col = i != null ? i.GetComponent<Collider>() : null;
+            if (col != null && col.bounds.Intersects(me)) candidates.Add(i);
+        }
         if (body != null)
         {
             Vector3 c = body.transform.TransformPoint(body.center);
