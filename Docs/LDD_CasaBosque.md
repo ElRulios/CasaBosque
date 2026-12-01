@@ -144,7 +144,7 @@ Prueba automática en Play Mode (`CasaBosquePlayTest.cs`, que simula el teclado 
 | Entrar al dormitorio con las 5 notas | *"Recorrido completado"* |
 | Rendimiento en el editor | ~298 FPS |
 
-**Build ejecutable:** `Builds/macOS/CasaBosque.app` (86,8 MB, 0 errores; se arranca y se juega sin excepciones). Se genera con el menú **CasaBosque/Build macOS**.
+**Build ejecutable:** `Builds/macOS/CasaBosque.app` (87,3 MB, 0 errores; se arranca sin excepciones). Se genera con el menú **CasaBosque/Build macOS**.
 
 ## 9. Versión de Unity
 
