@@ -1,0 +1,20 @@
+OK fase5
+audio sintetizado: 21 clips WAV en Assets/_Project/Audio
+materiales: 10 PBR (Shader Graph) + 5 de particulas (URP Particles/Unlit)
+prefabs de props: 19
+PF_Player: PlayerFootsteps + AmbientAudio | PF_Door_Main: crujido/cierre | PF_Goal_Trigger: requiere las notas
+chimenea del tejado movida sobre la sala
+TV: pantalla en (1.75, 0.65, 8.00) (panel (0.10, 1.00, 3.20))
+notas: 5 (porche, sala, cocina, bano, dormitorio)
+aparatos con E: 6 | inspeccionables: 4 | interruptores con sonido: 4
+escena guardada
+captura: Docs/Evidencias_Fase5/01_sala_chimenea_y_tv.png
+captura: Docs/Evidencias_Fase5/02_chimenea_encendida.png
+captura: Docs/Evidencias_Fase5/03_television.png
+captura: Docs/Evidencias_Fase5/04_cocina_olla_y_grifo.png
+captura: Docs/Evidencias_Fase5/05_bano_ducha.png
+captura: Docs/Evidencias_Fase5/06_dormitorio_nota_y_cuadro.png
+captura: Docs/Evidencias_Fase5/07_comedor_taza_y_jarron.png
+captura: Docs/Evidencias_Fase5/08_reloj_y_cuadro.png
+captura: Docs/Evidencias_Fase5/09_reloj_detalle.png
+captura: Docs/Evidencias_Fase5/10_estanteria_y_planta.png

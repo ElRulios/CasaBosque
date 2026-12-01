@@ -1,6 +1,6 @@
 OK build_mac
 resultado: Succeeded
 salida: /Users/manuelguillen/Proyectos/CasaBosque/Builds/macOS/CasaBosque.app
-tamano: 86.8 MB
-tiempo: 00:01:52.0762000
+tamano: 87.3 MB
+tiempo: 00:00:09.4838590
 errores: 0 | avisos: 2

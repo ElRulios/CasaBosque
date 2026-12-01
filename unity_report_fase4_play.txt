@@ -1,12 +1,21 @@
 OK fase4_play
 keyboard: True | cursor bloqueado: True
-W 1,5 s: desplazamiento (0.00, 0.00, 4.68) (4.68 m), suelo=True
+W 1,5 s: desplazamiento (0.00, 0.00, 4.67) (4.67 m), suelo=True
   diag: jugador (10.35, 0.03, -1.27) | trigger puerta enabled=True isTrigger=True bounds min=(8.90, 0.00, -1.75) max=(11.10, 2.50, 2.25) | DoorInteraction enabled=True
-  diag: solapa con Puerta_Principal(T) PF_Player 
-  diag: inRange=1 contiene puerta=True | foco (10.00, 1.22, 0.25) camara (10.35, 1.68, -1.27) fwd (0.00, 0.00, 1.00) dot=0.93
+  diag: solapa con Nota_1_Porche(T) Puerta_Principal(T) PF_Player 
+  diag: inRange=2 contiene puerta=True | foco (10.00, 1.22, 0.25) camara (10.35, 1.68, -1.27) fwd (0.00, 0.00, 1.00) dot=0.93
 en la puerta: mira a Puerta_Principal | aviso: Presiona E para abrir la puerta
-puerta tras E: abierta=True angulo=85.7 centro hoja z=0.88 (hacia dentro, lejos del jugador)
+puerta tras E: abierta=True angulo=86.0 centro hoja z=0.88 (hacia dentro, lejos del jugador)
 en la sala: mira a Interruptor_Sala | aviso: Presiona E para apagar la luz de la sala
 interruptor de la sala tras E: isOn=False luces encendidas 0/2
-meta: mensaje = "Has llegado al dormitorio. Recorrido completado."
-FPS medio en el editor: 285
+meta sin notas (0/5): "Has llegado al dormitorio, pero aun faltan 5 notas por encontrar."
+Chimenea: mira a Chimenea | aviso: Presiona E para apagar la chimenea | isOn True -> False | particulas emitiendo 0 | luces 0 | sonido False
+Pantalla_TV: mira a Pantalla_TV | aviso: Presiona E para encender el televisor | isOn False -> True | particulas emitiendo 0 | luces 1 | sonido True
+  TVScreen activo=True
+Cocina_Quemadores: mira a Cocina_Quemadores | aviso: Presiona E para encender la cocina | isOn False -> True | particulas emitiendo 1 | luces 1 | sonido True
+comedor: mira a Examinar_Mug | aviso: Presiona E para examinar la taza
+examinar taza: vista modal=True distancia a la camara=0.34 m
+taza devuelta: a 0.000 m de su sitio, modal=False
+notas leidas: 5/5 todas=True
+meta con las 5 notas: "Has encontrado todas las notas y llegado al dormitorio. Recorrido completado."
+FPS medio en el editor: 298

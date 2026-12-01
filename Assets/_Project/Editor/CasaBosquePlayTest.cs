@@ -165,14 +165,82 @@ public static class CasaBosquePlayTest
                 log.AppendLine("interruptor de la sala tras E: isOn=" + sw.isOn + " luces encendidas " + on + "/" + sw.lights.Length);
                 Teleport(player, new Vector3(10f, 0.05f, 35f), 0f);          // dormitorio (meta)
                 Next(t); break;
-            case 7:
+            case 7: // meta sin notas: no debe completarse
                 if (dt < 0.6f) return;
-                FieldInfo f = typeof(PlayerHUD).GetField("message", BindingFlags.NonPublic | BindingFlags.Instance);
-                log.AppendLine("meta: mensaje = \"" + f.GetValue(player.GetComponent<PlayerHUD>()) + "\"");
+                log.AppendLine("meta sin notas (" + NoteCollectible.Found + "/" + NoteCollectible.Total + "): \"" + HudMessage(player) + "\"");
+                Teleport(player, new Vector3(4f, 0.05f, 12.0f), 0f);       // delante de la chimenea
+                Next(t); break;
+            case 8:
+                if (dt < 0.5f) return;
+                Toggle(fpc, player, "Chimenea");
+                Teleport(player, new Vector3(4.6f, 0.05f, 8f), 270f);       // sofa, mirando a la TV
+                Next(t); break;
+            case 9:
+                if (dt < 0.5f) return;
+                Toggle(fpc, player, "Pantalla_TV");
+                log.AppendLine("  TVScreen activo=" + GameObject.Find("Pantalla_TV").GetComponent<TVScreen>().enabled);
+                Teleport(player, new Vector3(3.2f, 0.05f, 21.0f), 315f);    // cocina, mirando a la olla
+                Next(t); break;
+            case 10:
+                if (dt < 0.5f) return;
+                Toggle(fpc, player, "Cocina_Quemadores");
+                Teleport(player, new Vector3(15.0f, 0.05f, 5.6f), 0f);      // comedor, junto a la taza
+                Next(t); break;
+            case 11:
+                if (dt < 0.5f) return;
+                mug = GameObject.Find("Examinar_Mug").GetComponent<Inspectable>();
+                mugHome = mug.transform.position;
+                log.AppendLine("comedor: mira a " + Name(fpc) + " | aviso: " + Prompt(fpc));
+                mug.Interact(player.transform);
+                Next(t); break;
+            case 12:
+                if (dt < 0.8f) return;
+                log.AppendLine("examinar taza: vista modal=" + (fpc.Modal != null) + " distancia a la camara=" + Vector3.Distance(mug.transform.position, fpc.cameraPivot.position).ToString("F2") + " m");
+                fpc.CloseModal();
+                Next(t); break;
+            case 13:
+                if (dt < 1f) return;
+                log.AppendLine("taza devuelta: a " + Vector3.Distance(mug.transform.position, mugHome).ToString("F3") + " m de su sitio, modal=" + (fpc.Modal != null));
+                foreach (NoteCollectible n in Object.FindObjectsByType<NoteCollectible>(FindObjectsInactive.Exclude))
+                {
+                    n.Interact(player.transform);
+                    fpc.CloseModal();
+                }
+                log.AppendLine("notas leidas: " + NoteCollectible.Found + "/" + NoteCollectible.Total + " todas=" + NoteCollectible.AllFound);
+                Teleport(player, new Vector3(10f, 0.05f, 35f), 0f);
+                Next(t); break;
+            case 14:
+                if (dt < 0.6f) return;
+                log.AppendLine("meta con las 5 notas: \"" + HudMessage(player) + "\"");
                 log.AppendLine("FPS medio en el editor: " + (frames / (t - t0)).ToString("F0"));
                 Finish("OK");
                 break;
         }
+    }
+
+    static Inspectable mug;
+    static Vector3 mugHome;
+
+    static string Name(FirstPersonController f) { return f.Focused != null ? f.Focused.name : "nada"; }
+    static string Prompt(FirstPersonController f) { return f.Focused != null ? f.Focused.Prompt : "-"; }
+    static string HudMessage(GameObject player)
+    {
+        return (string)typeof(PlayerHUD).GetField("message", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(player.GetComponent<PlayerHUD>());
+    }
+
+    // mira al aparato desde donde esta el jugador y lo acciona como haria la E
+    static void Toggle(FirstPersonController fpc, GameObject player, string name)
+    {
+        ApplianceToggle a = GameObject.Find(name).GetComponent<ApplianceToggle>();
+        string seen = Name(fpc), prompt = Prompt(fpc);
+        bool before = a.isOn;
+        a.Interact(player.transform);
+        int emitting = 0;
+        if (a.effects != null) foreach (ParticleSystem ps in a.effects) if (ps != null && ps.isEmitting) emitting++;
+        int lit = 0;
+        if (a.lights != null) foreach (Light l in a.lights) if (l != null && l.enabled) lit++;
+        log.AppendLine(name + ": mira a " + seen + " | aviso: " + prompt + " | isOn " + before + " -> " + a.isOn
+            + " | particulas emitiendo " + emitting + " | luces " + lit + " | sonido " + (a.loop != null && a.loop.isPlaying));
     }
 
     static int stepFrames;
