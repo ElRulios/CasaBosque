@@ -1,0 +1,6 @@
+OK build_win
+resultado: Succeeded
+salida: /Users/manuelguillen/Proyectos/CasaBosque/Builds/Windows/CasaBosque.exe
+tamano: 112.7 MB
+tiempo: 00:00:14.3271560
+errores: 0 | avisos: 0
