@@ -29,12 +29,33 @@ public abstract class Interactable : MonoBehaviour
 
     protected virtual void OnDisable() { inRange.Remove(this); }
 
+    static readonly Collider[] overlap = new Collider[16];
+    static readonly List<Interactable> candidates = new List<Interactable>();
+
     // El interactivo al alcance mas alineado con la vista (minimo ~70 grados desde el centro).
-    public static Interactable Best(Transform view)
+    // Al alcance = el jugador esta dentro de su Trigger Collider. Ademas de los eventos OnTriggerEnter/Exit
+    // se consulta el solapamiento real de la capsula del jugador con los triggers (OverlapCapsule),
+    // que no depende del orden de eventos de fisica (teletransportes, activar/desactivar el CharacterController).
+    public static Interactable Best(Transform view, CharacterController body)
     {
+        candidates.Clear();
+        candidates.AddRange(inRange);
+        if (body != null)
+        {
+            Vector3 c = body.transform.TransformPoint(body.center);
+            float half = Mathf.Max(0f, body.height * 0.5f - body.radius);
+            int n = Physics.OverlapCapsuleNonAlloc(c + Vector3.up * half, c - Vector3.up * half, body.radius,
+                                                   overlap, ~0, QueryTriggerInteraction.Collide);
+            for (int k = 0; k < n; k++)
+            {
+                if (!overlap[k].isTrigger) continue;
+                Interactable i = overlap[k].GetComponent<Interactable>();
+                if (i != null && !candidates.Contains(i)) candidates.Add(i);
+            }
+        }
         Interactable best = null;
         float bestDot = 0.35f;
-        foreach (Interactable i in inRange)
+        foreach (Interactable i in candidates)
         {
             if (i == null || !i.isActiveAndEnabled) continue;
             Vector3 to = i.FocusPoint - view.position;

@@ -60,7 +60,7 @@ public class FirstPersonController : MonoBehaviour
         HandleCursor();
         if (CursorLocked) Look();
         Move();
-        Focused = Interactable.Best(cameraPivot);
+        Focused = Interactable.Best(cameraPivot, controller);
         if (CursorLocked && Focused != null && interact.WasPressedThisFrame()) Focused.Interact(transform);
     }
 

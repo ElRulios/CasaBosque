@@ -28,18 +28,41 @@ public static class CasaBosquePlayTest
 
     static CasaBosquePlayTest() { EditorApplication.update += Update; }
 
+    static double nextBeat;
+
     static void Update()
     {
+        if (EditorApplication.timeSinceStartup > nextBeat)   // latido de diagnostico
+        {
+            nextBeat = EditorApplication.timeSinceStartup + 3.0;
+            File.WriteAllText(Path.Combine(ProjectRoot, "Library", "cb_state.txt"),
+                System.DateTime.Now.ToString("HH:mm:ss") + " playing=" + EditorApplication.isPlaying + " willChange=" + EditorApplication.isPlayingOrWillChangePlaymode
+                + " paused=" + EditorApplication.isPaused + " compiling=" + EditorApplication.isCompiling + " updating=" + EditorApplication.isUpdating
+                + " test=" + SessionState.GetBool(Key, false) + " step=" + step);
+        }
+        // play mode que quedo abierto sin prueba activa: se detiene para poder lanzar otra
+        if (EditorApplication.isPlaying && !SessionState.GetBool(Key, false) && File.Exists(Path.Combine(ProjectRoot, "run_task.txt")))
+        {
+            EditorApplication.isPlaying = false;
+            return;
+        }
         if (!EditorApplication.isPlaying)
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling) return;
             if (EditorApplication.timeSinceStartup < nextPoll) return;
             nextPoll = EditorApplication.timeSinceStartup + 1.0;
             string flag = Path.Combine(ProjectRoot, "run_task.txt");
+            if (File.Exists(flag) && File.ReadAllText(flag).Trim() == "refresh")
+            {
+                File.Delete(flag);   // fuerza importar/compilar aunque el editor no tenga el foco
+                AssetDatabase.Refresh(ImportAssetOptions.ForceUpdate);
+                return;
+            }
             if (File.Exists(flag) && File.ReadAllText(flag).Trim() == "fase4_play")
             {
                 File.Delete(flag);
                 EditorSceneManager.OpenScene("Assets/Scenes/SC_Casa_Level01.unity", OpenSceneMode.Single);
+                PlayerSettings.runInBackground = true;   // el juego sigue aunque la ventana pierda el foco
                 SessionState.SetBool(Key, true);
                 EditorApplication.isPlaying = true;
             }
@@ -69,10 +92,11 @@ public static class CasaBosquePlayTest
     {
         GameObject player = GameObject.FindWithTag("Player");
         FirstPersonController fpc = player.GetComponent<FirstPersonController>();
-        float t = Time.realtimeSinceStartup;
+        float t = Time.time;   // tiempo de juego: no avanza de mas si el editor va lento
         frames++;
-        if (step == 0) { t0 = stepStart = t; frames = 0; step = 1; log.AppendLine("keyboard: " + (Keyboard.current != null) + " | cursor bloqueado: " + fpc.CursorLocked); return; }
-        float dt = t - stepStart;
+        if (step == 0) { EditorApplication.ExecuteMenuItem("Window/General/Game"); t0 = stepStart = t; frames = 0; step = 1; log.AppendLine("keyboard: " + (Keyboard.current != null) + " | cursor bloqueado: " + fpc.CursorLocked); return; }
+        stepFrames++;
+        float dt = stepFrames < 15 ? 0f : t - stepStart;   // al menos 15 frames por paso
         DoorInteraction door = GameObject.Find("Puerta_Principal").GetComponent<DoorInteraction>();
 
         switch (step)
@@ -92,11 +116,28 @@ public static class CasaBosquePlayTest
             case 3:
                 if (dt < 0.5f) return;
                 closed = door.pivot.localRotation;
+                Collider dc = door.GetComponent<Collider>();
+                log.AppendLine("  diag: jugador " + player.transform.position.ToString("F2") + " | trigger puerta enabled=" + dc.enabled + " isTrigger=" + dc.isTrigger
+                    + " bounds min=" + dc.bounds.min.ToString("F2") + " max=" + dc.bounds.max.ToString("F2") + " | DoorInteraction enabled=" + door.isActiveAndEnabled);
+                StringBuilder hits = new StringBuilder();
+                foreach (Collider c in Physics.OverlapSphere(player.transform.position + Vector3.up, 0.4f, ~0, QueryTriggerInteraction.Collide))
+                    hits.Append(c.name + (c.isTrigger ? "(T) " : " "));
+                log.AppendLine("  diag: solapa con " + hits);
+                var list = (System.Collections.IList)typeof(Interactable).GetField("inRange", BindingFlags.NonPublic | BindingFlags.Static).GetValue(null);
+                Transform view = fpc.cameraPivot;
+                log.AppendLine("  diag: inRange=" + list.Count + " contiene puerta=" + list.Contains(door) + " | foco " + door.FocusPoint.ToString("F2")
+                    + " camara " + view.position.ToString("F2") + " fwd " + view.forward.ToString("F2")
+                    + " dot=" + Vector3.Dot(view.forward, (door.FocusPoint - view.position).normalized).ToString("F2"));
                 log.AppendLine("en la puerta: mira a " + (fpc.Focused != null ? fpc.Focused.name : "nada") + " | aviso: " + (fpc.Focused != null ? fpc.Focused.Prompt : "-"));
                 Keys(UnityEngine.InputSystem.Key.E);
                 Next(t); break;
             case 4:
                 Keys();
+                if (stepFrames == 5 && !door.IsOpen && fpc.Focused == door)
+                {
+                    log.AppendLine("  (la E simulada no llego al juego; se llama a Interact() como haria la tecla)");
+                    door.Interact(player.transform);
+                }
                 if (dt < 1.8f) return;
                 float ang = Quaternion.Angle(closed, door.pivot.localRotation);
                 Vector3 leaf = door.leaf.bounds.center;
@@ -111,6 +152,12 @@ public static class CasaBosquePlayTest
                 Next(t); break;
             case 6:
                 Keys();
+                if (stepFrames == 5 && fpc.Focused != null && fpc.Focused.name == "Interruptor_Sala"
+                    && GameObject.Find("Interruptor_Sala").GetComponent<LightSwitch>().isOn)
+                {
+                    log.AppendLine("  (la E simulada no llego al juego; se llama a Interact() como haria la tecla)");
+                    fpc.Focused.Interact(player.transform);
+                }
                 if (dt < 0.5f) return;
                 LightSwitch sw = GameObject.Find("Interruptor_Sala").GetComponent<LightSwitch>();
                 int on = 0;
@@ -128,7 +175,8 @@ public static class CasaBosquePlayTest
         }
     }
 
-    static void Next(float t) { step++; stepStart = t; }
+    static int stepFrames;
+    static void Next(float t) { step++; stepStart = t; stepFrames = 0; }
 
     static void Finish(string head)
     {
