@@ -482,7 +482,7 @@ public static class CasaBosqueFase4
 
         // --- Sol (Directional Light): tarde, luz calida desde el suroeste
         Light sun = null;
-        foreach (Light l in UnityEngine.Object.FindObjectsByType<Light>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        foreach (Light l in UnityEngine.Object.FindObjectsByType<Light>(FindObjectsInactive.Include))
             if (l.type == LightType.Directional) { sun = l; break; }
         if (sun == null)
         {
@@ -624,7 +624,7 @@ public static class CasaBosqueFase4
         log.AppendLine("jugador en " + player.transform.position.ToString("F2"));
 
         int doors = 0;
-        foreach (DoorInteraction d in UnityEngine.Object.FindObjectsByType<DoorInteraction>(FindObjectsInactive.Include, FindObjectsSortMode.None)) doors++;
+        foreach (DoorInteraction d in UnityEngine.Object.FindObjectsByType<DoorInteraction>(FindObjectsInactive.Include)) doors++;
         log.AppendLine("puertas con DoorInteraction: " + doors);
     }
 
@@ -685,7 +685,7 @@ public static class CasaBosqueFase4
     {
         string dir = Art + "/Textures/Probes";
         if (!AssetDatabase.IsValidFolder(dir)) AssetDatabase.CreateFolder(Art + "/Textures", "Probes");
-        foreach (ReflectionProbe rp in UnityEngine.Object.FindObjectsByType<ReflectionProbe>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+        foreach (ReflectionProbe rp in UnityEngine.Object.FindObjectsByType<ReflectionProbe>(FindObjectsInactive.Exclude))
         {
             string p = dir + "/" + rp.name + ".exr";
             if (Lightmapping.BakeReflectionProbe(rp, p))

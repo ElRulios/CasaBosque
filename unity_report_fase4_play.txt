@@ -1,9 +1,12 @@
 OK fase4_play
 keyboard: True | cursor bloqueado: True
-W 1,5 s: desplazamiento (0.00, 0.00, 0.00) (0.00 m), suelo=True
-en la puerta: mira a nada | aviso: -
-puerta tras E: abierta=False angulo=0.0 centro hoja z=0.25 (HACIA EL JUGADOR)
+W 1,5 s: desplazamiento (0.00, 0.00, 4.68) (4.68 m), suelo=True
+  diag: jugador (10.35, 0.03, -1.27) | trigger puerta enabled=True isTrigger=True bounds min=(8.90, 0.00, -1.75) max=(11.10, 2.50, 2.25) | DoorInteraction enabled=True
+  diag: solapa con Puerta_Principal(T) PF_Player 
+  diag: inRange=1 contiene puerta=True | foco (10.00, 1.22, 0.25) camara (10.35, 1.68, -1.27) fwd (0.00, 0.00, 1.00) dot=0.93
+en la puerta: mira a Puerta_Principal | aviso: Presiona E para abrir la puerta
+puerta tras E: abierta=True angulo=85.7 centro hoja z=0.88 (hacia dentro, lejos del jugador)
 en la sala: mira a Interruptor_Sala | aviso: Presiona E para apagar la luz de la sala
 interruptor de la sala tras E: isOn=False luces encendidas 0/2
 meta: mensaje = "Has llegado al dormitorio. Recorrido completado."
-FPS medio en el editor: 85
+FPS medio en el editor: 285
