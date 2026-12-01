@@ -144,11 +144,18 @@ Prueba automática en Play Mode (`CasaBosquePlayTest.cs`, que simula el teclado 
 | Entrar al dormitorio con las 5 notas | *"Recorrido completado"* |
 | Rendimiento en el editor | ~298 FPS |
 
-**Build ejecutable:** `Builds/macOS/CasaBosque.app` (87,3 MB, 0 errores; se arranca sin excepciones). Se genera con el menú **CasaBosque/Build macOS**.
+**Builds ejecutables** (0 errores):
+
+| Plataforma | Archivo | Tamaño | Menú |
+|---|---|---|---|
+| macOS | `Builds/macOS/CasaBosque.app` | 87,3 MB | **CasaBosque/Build macOS** |
+| Windows (x64, Mono) | `Builds/Windows/CasaBosque.exe`, entregado como `Builds/CasaBosque_Windows.zip` | 112,7 MB (zip de 44 MB) | **CasaBosque/Build Windows** |
+
+La versión de macOS se arrancó sin excepciones. La de Windows se compiló desde el Mac con el módulo *Windows Build Support (Mono)*; para jugarla se descomprime el .zip y se abre `CasaBosque.exe`.
 
 ## 9. Versión de Unity
 
-El enunciado sugiere Unity 6.3 LTS. El proyecto se creó y se mantuvo en **Unity 6000.6.7f1**, que es la versión que ya tenía instalada el equipo. Bajar de versión con un proyecto URP ya configurado obliga a reimportar todo y puede romper la serialización de los *assets* (Shader Graph, *Volume Profiles*, prefabs). Todo lo que pide el proyecto (URP, Shader Graph, ProBuilder, Input System y *Volume*) funciona igual en 6000.6, y el build se genera sin errores.
+El enunciado sugiere Unity 6.3 LTS. El proyecto se creó y se mantuvo en **Unity 6000.6.7f1**, que es la versión que ya tenía instalada el equipo. Bajar de versión con un proyecto URP ya configurado obliga a reimportar todo y puede romper la serialización de los *assets* (Shader Graph, *Volume Profiles*, prefabs). Todo lo que pide el proyecto (URP, Shader Graph, ProBuilder, Input System y *Volume*) funciona igual en 6000.6, y los builds de macOS y Windows se generan sin errores.
 
 ## 10. Evidencias
 
