@@ -7,7 +7,7 @@ Motor: **Unity 6000.6.7f1 (URP 17.6)** · Modelado: **Blender 5.2.5** · Escena:
 
 ## 1. Concepto
 
-Una casa de madera aislada en un claro del bosque, al atardecer. El jugador llega por un camino de piedras iluminado por farolas, sube al porche, abre la puerta y recorre la casa: sala, cocina, baño y dormitorio. Cada habitación tiene una lámpara con su interruptor. El recorrido termina en el dormitorio (meta).
+Una casa de madera aislada en un claro del bosque, al atardecer. El jugador llega por un camino de piedras iluminado por farolas, sube al porche, abre la puerta y recorre la casa: sala, cocina, baño y dormitorio. Cada habitación tiene una lámpara con su interruptor. La casa está viva: chimenea encendida, televisor, cocina con una olla, grifos y ducha, objetos que se pueden examinar y **5 notas del abuelo Tomás** repartidas por la casa. El recorrido termina en el dormitorio (meta), que solo se completa con las 5 notas.
 
 - **Género:** exploración en primera persona, sin combate.
 - **Duración:** 3–5 minutos.
@@ -22,8 +22,12 @@ Una casa de madera aislada en un claro del bosque, al atardecer. El jugador lleg
 | Mirar | Ratón | Stick derecho |
 | Correr | Shift izquierdo | Pulsar stick izquierdo |
 | Saltar | Espacio | Botón sur |
-| Interactuar (puertas, interruptores) | **E** | Botón norte |
-| Liberar el cursor (pausa) | Esc (clic para volver) | — |
+| Interactuar (puertas, interruptores, aparatos, examinar, leer) | **E** | Botón norte |
+| Girar un objeto examinado | Ratón | Stick derecho |
+| Dejar el objeto / cerrar la nota | E o Esc | Botón norte |
+| Menú de pausa y ajustes de cámara | Esc | — |
+
+**Ajustes de cámara (menú de pausa, se guardan con `PlayerPrefs`):** sensibilidad del ratón (0,05–0,6 °/píxel, por defecto 0,22, antes 0,10), campo de visión (60–90°, por defecto 72), suavizado opcional (0–80 %) e invertir el eje Y. El stick usa una curva de respuesta (exponente 1,6) para tener precisión cerca del centro.
 
 Las acciones están en `Assets/InputSystem_Actions.inputactions` (mapa *Player*) y se usan con el **Input System nuevo** como acciones de proyecto (`InputSystem.actions`). La acción *Interact* no tiene interacción *Hold*, para que la E responda al pulsarla.
 
@@ -49,6 +53,8 @@ Unidades en metros. La casa mide 20 × 40 m, con el eje Z hacia el norte, y el s
             S
 ```
 
+**Notas (sus coordenadas):** 1 porche (10,9; −0,7), 2 repisa de la chimenea (4,6; 14), 3 encimera de la cocina (5,6; 18,4), 4 lavabo del baño (13,75; 23,55), 5 escritorio del dormitorio (2,45; 33,3). Las notas sin leer tienen un destello de partículas.
+
 **Recorrido:** llegada por el camino → farolas → porche con dos faroles → puerta principal (E) → sala (interruptor junto a la puerta) → puerta de la sala → cocina → baño (puerta lateral) → puerta del dormitorio → **meta**.
 
 **Zonas:**
@@ -58,9 +64,9 @@ Unidades en metros. La casa mide 20 × 40 m, con el eje Z hacia el norte, y el s
 | Bosque y claro | Ambientación y límite natural | Terreno de 200 × 200 m con colinas y 260 árboles (pino y frondoso), más densos lejos de la casa |
 | Camino | Guía visual hacia la entrada | 15 piedras y 4 farolas con llama parpadeante |
 | Porche | Umbral | Arco procedural (Geometry Nodes), barandillas y 2 faroles |
-| Sala | Primera habitación | Sofá, sillón, mueble de TV y mesa de comedor; 2 lámparas |
-| Cocina / Baño | Paso intermedio | Cocina, encimera y lavadora / ducha, inodoro y lavabo |
-| Dormitorio | Meta | Cama, mesitas, armario y escritorio; 2 lámparas |
+| Sala | Primera habitación | Sofá, sillón, TV encendible, mesa de comedor con taza y jarrón, chimenea de piedra encendida, estantería, alfombra, cuadro, reloj de pared con la hora real y plantas; 2 lámparas |
+| Cocina / Baño | Paso intermedio | Cocina con olla (vapor), encimera con grifo, platos y lavadora / ducha y grifo con agua, toalla, inodoro y lavabo |
+| Dormitorio | Meta | Cama, mesitas, armario, escritorio con diario, foto antigua, alfombra y cuadro; 2 lámparas |
 
 ## 4. Interactividad (C#)
 
@@ -73,8 +79,17 @@ Scripts en `Assets/_Project/Scripts/`:
 | `DoorInteraction` | Trigger Collider de 2,2 × 2,5 × 4 m en la puerta. Con **E**, la hoja gira **90° con `Quaternion.Slerp`** alrededor de `DoorPivot`, en la bisagra. Siempre abre **hacia el lado contrario al jugador**: calcula ambos sentidos y elige el que deja la hoja más lejos. Con otra E se cierra. |
 | `LightSwitch` | Con E apaga o enciende las *Point Lights* de su habitación y la emisión de las pantallas de las lámparas (`MaterialPropertyBlock` por submaterial). |
 | `TorchFlicker` | Parpadeo de llama con ruido Perlin en la intensidad y el alcance de las luces exteriores. |
-| `GoalTrigger` | Al entrar en el dormitorio muestra *"Has llegado al dormitorio. Recorrido completado."* |
-| `PlayerHUD` | Punto de mira (dorado cuando hay algo interactivo), aviso *"Presiona E para…"*, ayuda de controles durante 10 s, mensajes y pantalla de pausa. |
+| `GoalTrigger` | Al entrar en el dormitorio: si faltan notas avisa *"aún faltan N notas"*; con las 5 muestra *"Recorrido completado"* y suena una melodía. |
+| `PlayerHUD` | Punto de mira (dorado cuando hay algo interactivo), aviso *"Presiona E para…"*, contador *Notas X / 5*, panel de lectura (papel para notas, oscuro para objetos), mensajes y menú de pausa con los ajustes de cámara (IMGUI). |
+| `GameSettings` | Sensibilidad, FOV, suavizado e invertir Y; carga y guarda con `PlayerPrefs`. |
+| `ApplianceToggle` | Aparato con E: activa o desactiva partículas, luces, emisión (`MaterialPropertyBlock` en el submaterial `M_Ember`), comportamientos y su sonido en bucle. Lo usan la chimenea (fuego, chispas, humo, luz con `TorchFlicker`), el televisor, la cocina (vapor y quemadores), los dos grifos y la ducha. |
+| `TVScreen` | Genera la imagen del televisor por código (`Texture2D` de 64×36: paisaje, mar y carta de ajuste, con estática al cambiar de canal) y tiñe la luz de la pantalla con el color medio. |
+| `Inspectable` | E coge el objeto y lo pone delante de la cámara; el ratón lo gira; se muestra su descripción; E o Esc lo devuelven a su sitio. Mientras tanto el jugador no se mueve (`IModalView`). |
+| `NoteCollectible` | Nota que se lee en pantalla. Lleva la cuenta de notas encontradas (estática) y apaga su destello al leerla. |
+| `ClockHands` | Mueve las agujas del reloj de pared con la hora del sistema y hace tic cada segundo. |
+| `PlayerFootsteps` / `AmbientAudio` | Pisadas sincronizadas con el balanceo de cámara (madera o hierba según el suelo, por raycast) y ambiente del bosque más bajo dentro de la casa. |
+
+**Prefabs nuevos (Fase 5):** `PF_Fireplace`, `PF_FireLogs`, `PF_TVScreen`, `PF_Burners`, `PF_Pot`, `PF_Faucet`, `PF_ShowerHead`, `PF_Mug`, `PF_Vase`, `PF_Book`, `PF_PhotoFrame`, `PF_Note`, `PF_Rug`, `PF_Painting`, `PF_Bookshelf`, `PF_PlantPot`, `PF_Plates`, `PF_Towel` y `PF_WallClock`.
 
 **Prefabs:** `PF_Player`, `PF_Door_Main` (marco, `DoorPivot` con `Rigidbody` cinemático, hoja, manija y trigger), `PF_Switch`, `PF_Lantern`, `PF_Lamppost`, `PF_Goal_Trigger`, `PF_Tree_Pine` y `PF_Tree_Round`.
 
@@ -83,12 +98,17 @@ Scripts en `Assets/_Project/Scripts/`:
 - **Sol** (*Directional Light*): tarde desde el suroeste, color cálido (1, 0,87, 0,70), intensidad 1,6 y sombras suaves.
 - **Cielo y ambiente:** *skybox* procedural propio (`M_Skybox`), luz ambiental *Trilight* y niebla exponencial² (0,013) que oculta el borde del terreno.
 - **Interiores:** 6 *Point Lights* cálidas con sombras suaves, una o dos por habitación, cada una con su lámpara y su interruptor.
+- **Fuentes vivas:** luz de la chimenea con parpadeo (sombras suaves), luz azulada del televisor que sigue el color de la imagen y brillo de los quemadores. Dos lámparas interiores dejaron de proyectar sombras para que quepan en el atlas.
 - **Exteriores:** 6 *Point Lights* color fuego con `TorchFlicker`, en los faroles del porche y las farolas.
 - **Reflection Probes:** una por habitación, horneada y con *box projection*.
 - **Global Volume** (`VP_CasaBosque`): **Bloom** (umbral 1, intensidad 0,8), **Tonemapping ACES**, **Color Adjustments** (exposición +0,35, contraste 12, saturación 6), White Balance y Vignette.
 - **Sustitución del graybox:** el plano temporal se reemplazó por un terreno con colinas, césped *pixel art* (`M_Grass` con el Shader Graph) y bosque.
 
-## 6. Pipeline técnico por fase
+## 6. Sonido
+
+Todos los sonidos (21 WAV en `Assets/_Project/Audio`) se **sintetizan por código** en `CasaBosqueFase5.cs`, sin descargas: ruido filtrado, osciladores y envolventes. Pisadas de madera y de hierba (3 variantes cada una), crujido y golpe de puerta, clic de interruptor, bucles de fuego (con chasquidos), agua, hervor, televisor y bosque (viento y pájaros), encendido de la cocina, papel, coger y dejar objetos, tic del reloj y campanitas al encontrar notas y al completar. Los bucles cruzan el final con el principio para no hacer clic. Los sonidos de los objetos son 3D (atenuación lineal).
+
+## 7. Pipeline técnico por fase
 
 **Fase 1 — Pipeline y blocking.** Proyecto URP con estructura `_Project/`, Git con LFS (`*.blend` bloqueable). Blocking con **ProBuilder** (`SC_Blockout`, 20 bloques) exportado a OBJ e importado en Blender como referencia (colección REF).
 
@@ -103,7 +123,9 @@ Scripts en `Assets/_Project/Scripts/`:
 
 **Fase 4 — Interactividad y presentación.** Scripts del apartado 4, iluminación del apartado 5 y árboles *low-poly* modelados en Blender (pino de 66 triángulos y frondoso de 84). Todo el montaje es reproducible con el menú **CasaBosque/Fase 4** (`CasaBosqueFase4.cs`).
 
-## 7. Pruebas
+**Fase 5 — Vida en el interior.** 21 props modelados en Blender con `Tools/Blender/fase5_props.py` (texturas *pixel art* de 64×64 generadas por código), 10 materiales nuevos con el Shader Graph y 5 de partículas, prefabs, montaje del grupo `Vida_Interior`, sonidos sintetizados y ajustes de cámara. Reproducible con el menú **CasaBosque/Fase 5** (`CasaBosqueFase5.cs`). La chimenea del tejado se movió sobre la chimenea de la sala.
+
+## 8. Pruebas
 
 Prueba automática en Play Mode (`CasaBosquePlayTest.cs`, que simula el teclado con el Input System):
 
@@ -113,23 +135,33 @@ Prueba automática en Play Mode (`CasaBosquePlayTest.cs`, que simula el teclado 
 | Mirar la puerta principal desde el porche | Aviso *"Presiona E para abrir la puerta"* |
 | E en la puerta | Se abre unos 86° a los 1,8 s (Slerp hacia 90°), hacia dentro, lejos del jugador |
 | E en el interruptor de la sala | Se apagan las 2 de 2 luces |
-| Entrar al dormitorio | Aparece el mensaje de la meta |
-| Rendimiento en el editor | ~285 FPS |
+| Entrar al dormitorio sin notas | *"aún faltan 5 notas"* (no se completa) |
+| E en la chimenea | Se apaga: partículas, luz y sonido |
+| E en el televisor | Se enciende: imagen animada, luz y sonido |
+| E en la cocina | Se enciende: vapor, luz de quemadores y hervor |
+| Examinar la taza | Vista modal, la taza a 0,34 m de la cámara; al soltarla vuelve exactamente a su sitio |
+| Leer las 5 notas | Contador 5 / 5 |
+| Entrar al dormitorio con las 5 notas | *"Recorrido completado"* |
+| Rendimiento en el editor | ~298 FPS |
 
 **Build ejecutable:** `Builds/macOS/CasaBosque.app` (86,8 MB, 0 errores; se arranca y se juega sin excepciones). Se genera con el menú **CasaBosque/Build macOS**.
 
-## 8. Versión de Unity
+## 9. Versión de Unity
 
 El enunciado sugiere Unity 6.3 LTS. El proyecto se creó y se mantuvo en **Unity 6000.6.7f1**, que es la versión que ya tenía instalada el equipo. Bajar de versión con un proyecto URP ya configurado obliga a reimportar todo y puede romper la serialización de los *assets* (Shader Graph, *Volume Profiles*, prefabs). Todo lo que pide el proyecto (URP, Shader Graph, ProBuilder, Input System y *Volume*) funciona igual en 6000.6, y el build se genera sin errores.
 
-## 9. Evidencias
+## 10. Evidencias
 
 - Fase 1: `Docs/Evidencias_Fase1/` (blocking en ProBuilder).
 - Fase 2: `Docs/Evidencias_Fase2/` (kit, pivote de la puerta y Geometry Nodes).
 - Fase 3: `Docs/Evidencias_Fase3/` (*high-poly* y mapas horneados de la puerta, materiales en Unity).
 - Fase 4: `Docs/Evidencias_Fase4/` (llegada, porche, puerta abierta, sala iluminada, dormitorio y vista general).
+- Fase 5: `Docs/Evidencias_Fase5/` (chimenea, TV, cocina, ducha, dormitorio, comedor, reloj y estantería).
 
 ![Llegada](Evidencias_Fase4/01_llegada_desde_el_camino.png)
 ![Puerta abierta](Evidencias_Fase4/03_puerta_principal_abierta.png)
 ![Sala](Evidencias_Fase4/04_sala_luces_interiores.png)
 ![Vista general](Evidencias_Fase4/06_vista_general.png)
+![Chimenea](Evidencias_Fase5/02_chimenea_encendida.png)
+![Televisor](Evidencias_Fase5/03_television.png)
+![Cocina](Evidencias_Fase5/04_cocina_olla_y_grifo.png)
