@@ -7,13 +7,43 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: M_Book
+    second: {fileID: 2100000, guid: 4e721d56baf884b789d100a58d998cb3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Books
+    second: {fileID: 2100000, guid: 0874433bc221d46a594c15880187719b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: M_Ceramic
     second: {fileID: 2100000, guid: a8a05ef5a900cef4493fe3ce0247162a, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: M_ClockFace
+    second: {fileID: 2100000, guid: 20fe6e06ddba045c7a0126d8a9498d76, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Door
+    second: {fileID: 2100000, guid: 52ca39cc6ea8f44cb9e0c48b60da7b8c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Ember
+    second: {fileID: 2100000, guid: f143cf3e3892f4f55b94e569fdf16d72, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: M_Fabric
     second: {fileID: 2100000, guid: 60320113642710d47a06cddc1fd318f4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Flowers
+    second: {fileID: 2100000, guid: 29265f291f66d4419a475084f2846e53, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -27,13 +57,48 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: M_Leaves
+    second: {fileID: 2100000, guid: 55240dc9d439547abb1e69f0d393856f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: M_Metal
     second: {fileID: 2100000, guid: 5e51054a77900d84b997db8a8a55f30a, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: M_Painting
+    second: {fileID: 2100000, guid: 8a3e4a6047b034173a741fae96a8fae1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Paper
+    second: {fileID: 2100000, guid: 460e5552bba6547cc94dfe9f9fac99f5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Photo
+    second: {fileID: 2100000, guid: fd6e597ec5442483194e5a084042c248, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Pine
+    second: {fileID: 2100000, guid: 34f454e1f42e743c9a50184651a12c2d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: M_RoofTile
     second: {fileID: 2100000, guid: 6bc3db18cb43c7c4ba80325bc5290127, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Rug
+    second: {fileID: 2100000, guid: d4d5b6312dc3249c08d4a980ab4ab11c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Screen
+    second: {fileID: 2100000, guid: a1f4aa12e137b4e2a927717d13e4b3a6, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

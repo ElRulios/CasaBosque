@@ -75,6 +75,10 @@ crashlytics-build.properties
 *.blend1
 *.blend2
 *.blend3
+# Unity les crea .meta al verlas dentro de Assets/
+*.blend1.meta
+*.blend2.meta
+*.blend3.meta
 # Autoguardado y archivo de salida
 *.blend@
 quit.blend

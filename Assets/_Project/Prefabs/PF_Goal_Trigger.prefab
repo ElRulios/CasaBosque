@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2828548126743553472}
   - component: {fileID: 5560031343466940513}
+  - component: {fileID: 8756511071158516120}
   m_Layer: 0
   m_Name: PF_Goal_Trigger
   m_TagString: Untagged
@@ -53,3 +54,18 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2, y: 1, z: 2}
   m_Center: {x: 0, y: 0.5, z: 0}
+--- !u!114 &8756511071158516120
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6601244774046450451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2c479b16d9f44883a8569931c08a105, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GoalTrigger
+  message: Has encontrado todas las notas y llegado al dormitorio. Recorrido completado.
+  showSeconds: 5
+  completeClip: {fileID: 8300000, guid: e8b8ddb8f00ba46ffa000981e6e50ad2, type: 3}
